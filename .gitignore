@@ -1,0 +1,25 @@
+# Model weights
+*.pt
+*.pth
+
+# Runtime-generated folders
+live_frames/
+live_results/
+head_count(improvized )/uploads/
+head_count(improvized )/results/
+
+# Dataset (large files)
+head_count(improvized )/dataset/
+head_count(improvized )/dataset.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db

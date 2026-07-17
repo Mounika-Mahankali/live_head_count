@@ -1,0 +1,95 @@
+import os
+import random
+import shutil
+
+dataset_path = "/content/dataset"
+
+images_path = os.path.join(dataset_path, "images")
+labels_path = os.path.join(dataset_path, "labels")
+
+train_images = os.path.join(dataset_path, "train/images")
+train_labels = os.path.join(dataset_path, "train/labels")
+
+val_images = os.path.join(dataset_path, "val/images")
+val_labels = os.path.join(dataset_path, "val/labels")
+
+# Create folders
+for folder in [train_images, train_labels, val_images, val_labels]:
+    os.makedirs(folder, exist_ok=True)
+
+# Get all images
+images = [f for f in os.listdir(images_path) if f.lower().endswith(".jpg")]
+
+# Shuffle
+random.seed(42)      # makes the split reproducible
+random.shuffle(images)
+
+# 80-20 split
+split = int(len(images) * 0.8)
+
+train_files = images[:split]
+val_files = images[split:]
+
+# Copy train files
+for img in train_files:
+    shutil.copy(os.path.join(images_path, img), train_images)
+    shutil.copy(
+        os.path.join(labels_path, img.replace(".jpg", ".txt")),
+        train_labels,
+    )
+
+# Copy validation files
+for img in val_files:
+    shutil.copy(os.path.join(images_path, img), val_images)
+    shutil.copy(
+        os.path.join(labels_path, img.replace(".jpg", ".txt")),
+        val_labels,
+    )
+
+print("Train Images :", len(train_files))
+print("Validation Images :", len(val_files))
+
+
+
+
+
+results = model.train(
+
+    data="/content/dataset/data.yaml",
+
+    epochs=150,
+    imgsz=1536,
+    batch=8,
+
+    workers=2,
+    cache=True,
+
+    optimizer="AdamW",
+
+    lr0=0.001,
+    lrf=0.01,
+
+    weight_decay=0.0005,
+
+    patience=40,
+
+    # Mild augmentation
+    mosaic=0.2,
+    mixup=0.0,
+    copy_paste=0.0,
+
+    fliplr=0.5,
+    flipud=0.0,
+
+    degrees=5,
+    translate=0.05,
+    scale=0.10,
+    shear=0.0,
+
+    hsv_h=0.01,
+    hsv_s=0.2,
+    hsv_v=0.2,
+
+    project="head_detection",
+    name="merged_dataset_training"
+)
